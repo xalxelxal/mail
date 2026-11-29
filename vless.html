@@ -58,15 +58,15 @@
     <canvas id="bg-net" aria-hidden="true"></canvas>
     <main class="wrap">
       <h1>VLESS Converter</h1>
-      <p class="sub">Paste link VLESS, host &amp; path langsung diganti otomatis.</p>
+      <p class="sub">Paste link VLESS, address &amp; path langsung diganti otomatis.</p>
 
       <label for="in">Link VLESS asli</label>
       <textarea id="in" placeholder="vless://..." spellcheck="false"></textarea>
 
       <div class="row">
         <div>
-          <label for="host">Host baru</label>
-          <input id="host" value="104.17.3.81" spellcheck="false" />
+          <label for="address">Address baru</label>
+          <input id="address" value="104.17.3.81" spellcheck="false" />
         </div>
         <div>
           <label for="path">Path baru</label>
@@ -84,7 +84,7 @@
     <script>
       var elIn = document.getElementById('in');
       var elOut = document.getElementById('out');
-      var elHost = document.getElementById('host');
+      var elAddress = document.getElementById('address');
       var elPath = document.getElementById('path');
       var elNote = document.getElementById('note');
 
@@ -94,13 +94,12 @@
         try {
           var u = new URL(raw);
           if (u.protocol !== 'vless:') throw new Error('bukan vless');
-          var host = elHost.value.trim() || '104.17.3.81';
+          var address = elAddress.value.trim() || '104.17.3.81';
           var path = elPath.value.trim() || '/ID';
-          u.hostname = host;
-          u.searchParams.set('host', host);
+          u.hostname = address;
           u.searchParams.set('path', path);
           elOut.value = u.toString();
-          elNote.textContent = 'host → ' + host + ' • path → ' + path + ' • sni tetap ' + (u.searchParams.get('sni') || '-');
+          elNote.textContent = 'address → ' + address + ' • host tetap ' + (u.searchParams.get('host') || '-') + ' • path → ' + path + ' • sni tetap ' + (u.searchParams.get('sni') || '-');
           elNote.className = 'note ok';
         } catch (e) {
           elOut.value = '';
@@ -110,7 +109,7 @@
       }
 
       elIn.addEventListener('input', convert);
-      elHost.addEventListener('input', convert);
+      elAddress.addEventListener('input', convert);
       elPath.addEventListener('input', convert);
       elIn.addEventListener('paste', function () { setTimeout(convert, 0); });
 
