@@ -48,6 +48,10 @@
         background:var(--teal);color:#04211D;font:inherit;font-weight:800;font-size:16px;cursor:pointer;
       }
       .btn:active{opacity:.85}
+      .btn-ghost{
+        margin-top:10px;padding:12px 18px;background:var(--surface);color:var(--text);
+        border:1px solid var(--border);font-size:14px;font-weight:700;
+      }
       .note{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px;word-break:break-all}
       .note.ok{color:var(--teal)}
       .back{display:block;text-align:center;margin-top:28px;color:var(--muted);font-size:14px;text-decoration:none}
@@ -77,6 +81,7 @@
       <label for="out">Hasil</label>
       <textarea id="out" readonly placeholder="Hasil convert muncul di sini..." spellcheck="false"></textarea>
       <button class="btn" id="copy" type="button">Salin Link</button>
+      <button class="btn btn-ghost" id="reroll" type="button">Acak Nama Lagi</button>
       <p class="note" id="note"></p>
 
       <a class="back" href="./">← Kembali ke Menu</a>
@@ -87,6 +92,14 @@
       var elAddress = document.getElementById('address');
       var elPath = document.getElementById('path');
       var elNote = document.getElementById('note');
+      var lastRaw = '', currentBase = '', currentSuffix = '';
+
+      function rand4() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var s = '';
+        for (var i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+        return s;
+      }
 
       function convert() {
         var raw = elIn.value.trim();
@@ -98,8 +111,14 @@
           var path = elPath.value.trim() || '/ID';
           u.hostname = address;
           u.searchParams.set('path', path);
+          // Nama acak: nama asli + kode 4 karakter, diganti tiap link baru
+          var frag = '';
+          try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
+          if (raw !== lastRaw) { lastRaw = raw; currentBase = frag || 'VLESS'; currentSuffix = rand4(); }
+          var newName = currentBase + '-' + currentSuffix;
+          u.hash = '#' + encodeURIComponent(newName);
           elOut.value = u.toString();
-          elNote.textContent = 'address → ' + address + ' • host tetap ' + (u.searchParams.get('host') || '-') + ' • path → ' + path + ' • sni tetap ' + (u.searchParams.get('sni') || '-');
+          elNote.textContent = 'address → ' + address + ' • host tetap ' + (u.searchParams.get('host') || '-') + ' • path → ' + path + ' • sni tetap ' + (u.searchParams.get('sni') || '-') + ' • nama → ' + newName;
           elNote.className = 'note ok';
         } catch (e) {
           elOut.value = '';
@@ -125,6 +144,12 @@
           elOut.select();
           try { document.execCommand('copy'); done(); } catch (e) {}
         }
+      });
+
+      document.getElementById('reroll').addEventListener('click', function () {
+        if (!elOut.value) return;
+        currentSuffix = rand4();
+        convert();
       });
 
       // Jaring partikel (plexus) ala panel D33MzVPNs — latar #050816
