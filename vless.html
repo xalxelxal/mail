@@ -108,17 +108,20 @@
         var path = elPath.value.trim() || '/ID';
         u.hostname = address;
         u.searchParams.set('path', path);
-        // Nama: ID deploy (xelxal-app-XXXX.pages.dev) biar ketahuan node yang mana; fallback kode acak
+        // Nama: ID deploy ditaruh DI DEPAN — aplikasi cuma menampilkan bagian sebelum " - ",
+        // jadi suffix di belakang tidak pernah kelihatan. Fallback kode acak.
         var frag = '';
         try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
-        var base = (frag || 'VLESS').replace(/-[A-Za-z0-9]{4,12}$/, '');
+        var base = (frag || 'VLESS')
+          .replace(/^[A-Za-z0-9]{4,12} - /, '')
+          .replace(/-[A-Za-z0-9]{4,12}$/, '');
         var srcHost = u.searchParams.get('host') || u.searchParams.get('sni') || '';
         var dm = srcHost.match(/xelxal-app-([a-z0-9]+)\.pages\.dev/i);
         var deployId = dm ? dm[1] : null;
         var suffix;
         if (deployId) { suffix = deployId; }
         else { suffix = suffixByRaw[raw] || (suffixByRaw[raw] = rand4()); }
-        u.hash = '#' + encodeURIComponent(base + '-' + suffix);
+        u.hash = '#' + encodeURIComponent(suffix + ' - ' + base);
         return { link: u.toString(), random: !deployId };
       }
 
