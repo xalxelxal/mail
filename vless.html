@@ -111,7 +111,7 @@
         // Nama: ID deploy (xelxal-app-XXXX.pages.dev) biar ketahuan node yang mana; fallback kode acak
         var frag = '';
         try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
-        var base = (frag || 'VLESS').replace(/-[A-Za-z0-9]{4,8}$/, '');
+        var base = (frag || 'VLESS').replace(/-[A-Za-z0-9]{4,12}$/, '');
         var srcHost = u.searchParams.get('host') || u.searchParams.get('sni') || '';
         var dm = srcHost.match(/xelxal-app-([a-z0-9]+)\.pages\.dev/i);
         var deployId = dm ? dm[1] : null;
@@ -122,8 +122,25 @@
         return { link: u.toString(), random: !deployId };
       }
 
+      function splitLinks(text) {
+        var t = text;
+        // Kalau ada link yang nempel (paste yang kehilangan baris baru),
+        // decode dulu supaya 'vless%3A%2F%2F' kebaca lagi sebagai link baru
+        if (/vless%3A%2F%2F/i.test(t)) {
+          try { t = decodeURIComponent(t); } catch (e) {}
+        }
+        var lines = [];
+        t.split('\n').forEach(function (l) {
+          l.trim().split(/(?=vless:\/\/)/).forEach(function (part) {
+            part = part.trim();
+            if (part) lines.push(part);
+          });
+        });
+        return lines;
+      }
+
       function convert() {
-        var lines = elIn.value.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+        var lines = splitLinks(elIn.value);
         if (!lines.length) { elOut.value = ''; elNote.textContent = ''; elNote.className = 'note'; return; }
         var out = [], ok = 0, skipped = 0, anyRandom = false;
         lines.forEach(function (line) {
@@ -134,7 +151,7 @@
             if (r.random) anyRandom = true;
           } catch (e) { skipped++; }
         });
-        elOut.value = out.join('\n');
+        elOut.value = out.join('\n\n');
         document.getElementById('reroll').style.display = anyRandom ? 'block' : 'none';
         var address = elAddress.value.trim() || '104.17.3.81';
         var path = elPath.value.trim() || '/ID';
