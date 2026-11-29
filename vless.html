@@ -62,10 +62,10 @@
     <canvas id="bg-net" aria-hidden="true"></canvas>
     <main class="wrap">
       <h1>VLESS Converter</h1>
-      <p class="sub">Paste link VLESS, address &amp; path langsung diganti otomatis.</p>
+      <p class="sub">Paste satu atau banyak link VLESS (satu per baris), address &amp; path langsung diganti otomatis.</p>
 
-      <label for="in">Link VLESS asli</label>
-      <textarea id="in" placeholder="vless://..." spellcheck="false"></textarea>
+      <label for="in">Link VLESS asli (satu per baris)</label>
+      <textarea id="in" placeholder="vless://...&#10;vless://...&#10;vless://..." spellcheck="false" style="min-height:150px"></textarea>
 
       <div class="row">
         <div>
@@ -79,8 +79,8 @@
       </div>
 
       <label for="out">Hasil</label>
-      <textarea id="out" readonly placeholder="Hasil convert muncul di sini..." spellcheck="false"></textarea>
-      <button class="btn" id="copy" type="button">Salin Link</button>
+      <textarea id="out" readonly placeholder="Hasil convert muncul di sini..." spellcheck="false" style="min-height:150px"></textarea>
+      <button class="btn" id="copy" type="button">Salin Semua</button>
       <button class="btn btn-ghost" id="reroll" type="button">Acak Nama Lagi</button>
       <p class="note" id="note"></p>
 
@@ -92,7 +92,7 @@
       var elAddress = document.getElementById('address');
       var elPath = document.getElementById('path');
       var elNote = document.getElementById('note');
-      var lastRaw = '', currentBase = '', currentSuffix = '';
+      var suffixByRaw = {};
 
       function rand4() {
         var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -101,34 +101,47 @@
         return s;
       }
 
+      function convertLine(raw) {
+        var u = new URL(raw);
+        if (u.protocol !== 'vless:') throw new Error('bukan vless');
+        var address = elAddress.value.trim() || '104.17.3.81';
+        var path = elPath.value.trim() || '/ID';
+        u.hostname = address;
+        u.searchParams.set('path', path);
+        // Nama: ID deploy (xelxal-app-XXXX.pages.dev) biar ketahuan node yang mana; fallback kode acak
+        var frag = '';
+        try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
+        var base = (frag || 'VLESS').replace(/-[A-Za-z0-9]{4,8}$/, '');
+        var srcHost = u.searchParams.get('host') || u.searchParams.get('sni') || '';
+        var dm = srcHost.match(/xelxal-app-([a-z0-9]+)\.pages\.dev/i);
+        var deployId = dm ? dm[1] : null;
+        var suffix;
+        if (deployId) { suffix = deployId; }
+        else { suffix = suffixByRaw[raw] || (suffixByRaw[raw] = rand4()); }
+        u.hash = '#' + encodeURIComponent(base + '-' + suffix);
+        return { link: u.toString(), random: !deployId };
+      }
+
       function convert() {
-        var raw = elIn.value.trim();
-        if (!raw) { elOut.value = ''; elNote.textContent = ''; elNote.className = 'note'; return; }
-        try {
-          var u = new URL(raw);
-          if (u.protocol !== 'vless:') throw new Error('bukan vless');
-          var address = elAddress.value.trim() || '104.17.3.81';
-          var path = elPath.value.trim() || '/ID';
-          u.hostname = address;
-          u.searchParams.set('path', path);
-          // Nama: ID deploy (xelxal-app-XXXX.pages.dev) biar ketahuan node yang mana; fallback kode acak
-          var frag = '';
-          try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
-          var srcHost = u.searchParams.get('host') || u.searchParams.get('sni') || '';
-          var dm = srcHost.match(/xelxal-app-([a-z0-9]+)\.pages\.dev/i);
-          var deployId = dm ? dm[1] : null;
-          if (raw !== lastRaw) { lastRaw = raw; currentBase = frag || 'VLESS'; currentSuffix = deployId || rand4(); }
-          document.getElementById('reroll').style.display = deployId ? 'none' : 'block';
-          var newName = currentBase + '-' + currentSuffix;
-          u.hash = '#' + encodeURIComponent(newName);
-          elOut.value = u.toString();
-          elNote.textContent = 'address → ' + address + ' • host tetap ' + (u.searchParams.get('host') || '-') + ' • path → ' + path + ' • sni tetap ' + (u.searchParams.get('sni') || '-') + ' • nama → ' + newName;
-          elNote.className = 'note ok';
-        } catch (e) {
-          elOut.value = '';
-          elNote.textContent = 'Link tidak valid — paste link vless:// lengkap.';
-          elNote.className = 'note';
-        }
+        var lines = elIn.value.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+        if (!lines.length) { elOut.value = ''; elNote.textContent = ''; elNote.className = 'note'; return; }
+        var out = [], ok = 0, skipped = 0, anyRandom = false;
+        lines.forEach(function (line) {
+          try {
+            var r = convertLine(line);
+            out.push(r.link);
+            ok++;
+            if (r.random) anyRandom = true;
+          } catch (e) { skipped++; }
+        });
+        elOut.value = out.join('\n');
+        document.getElementById('reroll').style.display = anyRandom ? 'block' : 'none';
+        var address = elAddress.value.trim() || '104.17.3.81';
+        var path = elPath.value.trim() || '/ID';
+        var note = ok + ' link berhasil • address → ' + address + ' • path → ' + path + ' • nama pakai ID deploy';
+        if (skipped) note += ' • ' + skipped + ' baris dilewati (bukan link vless)';
+        elNote.textContent = note;
+        elNote.className = 'note ok';
       }
 
       elIn.addEventListener('input', convert);
@@ -140,7 +153,7 @@
         var v = elOut.value;
         if (!v) return;
         var btn = this;
-        function done() { btn.textContent = 'Disalin ✓'; setTimeout(function () { btn.textContent = 'Salin Link'; }, 1500); }
+        function done() { btn.textContent = 'Disalin ✓'; setTimeout(function () { btn.textContent = 'Salin Semua'; }, 1500); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(v).then(done, function () { fallback(); });
         } else { fallback(); }
@@ -152,7 +165,7 @@
 
       document.getElementById('reroll').addEventListener('click', function () {
         if (!elOut.value) return;
-        currentSuffix = rand4();
+        suffixByRaw = {};
         convert();
       });
 
