@@ -111,10 +111,14 @@
           var path = elPath.value.trim() || '/ID';
           u.hostname = address;
           u.searchParams.set('path', path);
-          // Nama acak: nama asli + kode 4 karakter, diganti tiap link baru
+          // Nama: ID deploy (xelxal-app-XXXX.pages.dev) biar ketahuan node yang mana; fallback kode acak
           var frag = '';
           try { frag = u.hash ? decodeURIComponent(u.hash.slice(1)) : ''; } catch (e) { frag = ''; }
-          if (raw !== lastRaw) { lastRaw = raw; currentBase = frag || 'VLESS'; currentSuffix = rand4(); }
+          var srcHost = u.searchParams.get('host') || u.searchParams.get('sni') || '';
+          var dm = srcHost.match(/xelxal-app-([a-z0-9]+)\.pages\.dev/i);
+          var deployId = dm ? dm[1] : null;
+          if (raw !== lastRaw) { lastRaw = raw; currentBase = frag || 'VLESS'; currentSuffix = deployId || rand4(); }
+          document.getElementById('reroll').style.display = deployId ? 'none' : 'block';
           var newName = currentBase + '-' + currentSuffix;
           u.hash = '#' + encodeURIComponent(newName);
           elOut.value = u.toString();
