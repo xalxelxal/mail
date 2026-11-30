@@ -149,7 +149,7 @@
       <!-- Aplikasi -->
       <section id="app">
         <div class="toolbar">
-          <input type="search" id="search" placeholder="Cari catatan…" autocomplete="off" />
+          <input type="search" id="search" placeholder="Cari judul atau isi…" autocomplete="off" />
           <button class="btn primary" id="btn-new" type="button">+ Baru</button>
         </div>
         <div class="main">
@@ -301,6 +301,17 @@
           d.className = "d";
           d.textContent = fmtDate(n.updatedAt);
           b.appendChild(t); b.appendChild(d);
+          if (q) {
+            var bi = (n.body || "").toLowerCase().indexOf(q);
+            if (bi !== -1) {
+              var start = Math.max(0, bi - 30);
+              var end = Math.min(n.body.length, bi + q.length + 50);
+              var s = document.createElement("div");
+              s.className = "d";
+              s.textContent = (start > 0 ? "…" : "") + n.body.slice(start, end) + (end < n.body.length ? "…" : "");
+              b.appendChild(s);
+            }
+          }
           b.addEventListener("click", function () { selectNote(n.id); });
           list.appendChild(b);
         });
