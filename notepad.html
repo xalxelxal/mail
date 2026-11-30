@@ -226,9 +226,9 @@
         var blob = b64decode(b64);
         var salt = blob.slice(0, 16), iv = blob.slice(16, 28), ct = blob.slice(28);
         return deriveKey(password, salt).then(function (key) {
-          return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
-        }).then(function (plain) {
-          return { notes: JSON.parse(new TextDecoder().decode(plain)), key: key, salt: salt };
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct).then(function (plain) {
+            return { notes: JSON.parse(new TextDecoder().decode(plain)), key: key, salt: salt };
+          });
         });
       }
 
@@ -431,7 +431,7 @@
               if (!r.ok) throw new Error("net");
               return r.json();
             }).then(function (data) {
-              if (!data.cipher) { notes = []; encKey = null; keySalt = crypto.getRandomValues(new Uint8Array(16)); return deriveKey(pw, keySalt).then(function (k) { encKey = k; }); }
+              if (!data.cipher) throw new Error("nosync");
               return decryptNotes(data.cipher, pw).then(function (out) {
                 notes = Array.isArray(out.notes) ? out.notes : [];
                 encKey = out.key; keySalt = out.salt;
@@ -440,7 +440,7 @@
           }).then(function () { done(); enterApp(); }).catch(function (e) {
             done();
             authHash = null; encKey = null;
-            lockError(e && e.message === "wrong" ? "Password salah, coba lagi." : "Gagal membuka, coba lagi.");
+            lockError(e && e.message === "wrong" ? "Password salah, coba lagi." : e && e.message === "nosync" ? "Data catatan belum ditemukan di server, coba lagi beberapa detik lagi." : "Gagal membuka, coba lagi.");
           });
         }
       });
