@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Notepad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#050816;
+        --surface:#191F2C;
+        --border:#232D40;
+        --text:#F2F3F4;
+        --muted:#9AA3AD;
+        --teal:#2DD4BF;
+        --teal-bg:#12332F;
+        --rose:#FB7185;
+        --rose-bg:#3D1420;
+        --blue:#60A5FA;
+        --blue-bg:#1A2A4A;
+        --amber:#F2B45A;
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background:var(--bg);
+        color:var(--text);
+        -webkit-font-smoothing:antialiased;
+        line-height:1.5;
+      }
+      #bg-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+      .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 48px}
+      h1{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0}
+      a.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:18px}
+      a.back:hover{color:var(--text)}
+
+      .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .topbar h1{flex:1;min-width:0}
+      .status{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+      .status.ok{color:var(--teal)}
+      .status.bad{color:var(--rose)}
+      .btn{
+        font:inherit;font-size:14px;font-weight:700;color:var(--text);
+        background:var(--surface);border:1px solid var(--border);border-radius:10px;
+        padding:9px 14px;cursor:pointer;min-height:40px;
+      }
+      .btn:hover{border-color:var(--muted)}
+      .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+      .btn.primary{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+      .btn.danger{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+      .btn:disabled{opacity:.5;cursor:default}
+
+      /* Layar kunci */
+      .lock{
+        margin-top:22px;background:var(--surface);border:1px solid var(--border);
+        border-radius:14px;padding:22px 20px;max-width:440px;
+      }
+      .lock h2{font-size:18px;margin:0 0 6px}
+      .lock p{margin:0 0 16px;color:var(--muted);font-size:14px}
+      .lock label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+      .lock input{
+        width:100%;font:inherit;font-size:16px;color:var(--text);
+        background:var(--bg);border:1px solid var(--border);border-radius:10px;
+        padding:11px 12px;
+      }
+      .lock input:focus{outline:3px solid var(--teal);outline-offset:1px}
+      .lock .btn{width:100%;margin-top:18px}
+      .err{color:var(--rose);font-size:13px;font-weight:600;min-height:20px;margin-top:10px}
+      .fineprint{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+
+      /* Aplikasi */
+      #app{display:none;margin-top:20px}
+      .toolbar{display:flex;gap:10px;margin-bottom:12px}
+      .toolbar input[type="search"]{
+        flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text);
+        background:var(--surface);border:1px solid var(--border);border-radius:10px;
+        padding:10px 12px;
+      }
+      .toolbar input[type="search"]:focus{outline:3px solid var(--teal);outline-offset:1px}
+      .main{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
+      @media(max-width:640px){ .main{grid-template-columns:1fr} }
+      .list{
+        background:var(--surface);border:1px solid var(--border);border-radius:14px;
+        overflow:hidden;max-height:62vh;overflow-y:auto;
+      }
+      .note-item{
+        display:block;width:100%;text-align:left;font:inherit;color:inherit;
+        background:none;border:0;border-bottom:1px solid var(--border);
+        padding:12px 14px;cursor:pointer;
+      }
+      .note-item:last-child{border-bottom:0}
+      .note-item:hover{background:#202839}
+      .note-item.active{background:#202839;box-shadow:inset 3px 0 0 var(--teal)}
+      .note-item .t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .note-item .d{font-size:12px;color:var(--muted);margin-top:2px}
+      .empty{padding:18px 14px;color:var(--muted);font-size:14px;text-align:center}
+      .editor{
+        background:var(--surface);border:1px solid var(--border);border-radius:14px;
+        padding:16px;
+      }
+      .editor input[type="text"]{
+        width:100%;font:inherit;font-size:18px;font-weight:700;color:var(--text);
+        background:transparent;border:0;border-bottom:1px solid var(--border);
+        padding:4px 2px 10px;margin-bottom:12px;
+      }
+      .editor input[type="text"]:focus{outline:none;border-bottom-color:var(--teal)}
+      .editor textarea{
+        width:100%;min-height:46vh;resize:vertical;
+        font-family:"JetBrains Mono", ui-monospace, monospace;font-size:14px;line-height:1.7;color:var(--text);
+        background:transparent;border:0;padding:0;
+      }
+      .editor textarea:focus{outline:none}
+      .editor .row{display:flex;justify-content:flex-end;margin-top:12px}
+      .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:16px}
+    </style>
+  </head>
+  <body>
+    <canvas id="bg-net" aria-hidden="true"></canvas>
+    <main class="wrap">
+      <a class="back" href="./index.html">&larr; Menu</a>
+      <div class="topbar">
+        <h1>Notepad</h1>
+        <span class="status" id="sync-status"></span>
+        <button class="btn" id="btn-lock" type="button" style="display:none">Kunci</button>
+      </div>
+
+      <!-- Layar kunci / buat password -->
+      <section class="lock" id="lock-screen">
+        <h2 id="lock-title">Buka Notepad</h2>
+        <p id="lock-desc">Masukkan master password untuk membuka catatan terenkripsi.</p>
+        <form id="lock-form">
+          <label for="pw1" id="pw1-label">Master password</label>
+          <input type="password" id="pw1" autocomplete="current-password" minlength="8" required />
+          <div id="pw2-wrap" style="display:none">
+            <label for="pw2">Ulangi master password</label>
+            <input type="password" id="pw2" autocomplete="new-password" minlength="8" />
+          </div>
+          <div class="err" id="lock-err"></div>
+          <button class="btn primary" id="lock-submit" type="submit">Buka</button>
+        </form>
+        <p class="fineprint">Password tidak pernah dikirim ke server. Yang disimpan di cloud hanya sidik password dan catatan yang sudah terenkripsi — tanpa password, isinya tidak bisa dibaca siapa pun. Jangan sampai lupa passwordnya, tidak ada cara reset.</p>
+      </section>
+
+      <!-- Aplikasi -->
+      <section id="app">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Cari catatan…" autocomplete="off" />
+          <button class="btn primary" id="btn-new" type="button">+ Baru</button>
+        </div>
+        <div class="main">
+          <div class="list" id="list"></div>
+          <div class="editor">
+            <input type="text" id="ed-title" placeholder="Judul" autocomplete="off" />
+            <textarea id="ed-body" placeholder="Tulis di sini…"></textarea>
+            <div class="row">
+              <button class="btn danger" id="btn-delete" type="button">Hapus</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Tersimpan otomatis di cloud, terenkripsi sebelum keluar dari perangkat ini.</p>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      var WORKER = "https://notepad.xalxelxal.workers.dev";
+      var authHash = null;   // hex sha256(password) — token otentikasi, bukan password
+      var encKey = null;     // CryptoKey AES-GCM, hanya di memori
+      var keySalt = null;    // salt yang dipakai untuk menurunkan encKey — harus ikut ke blob
+      var notes = [];
+      var currentId = null;
+      var saveTimer = null;
+      var saving = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- kripto (WebCrypto saja) ---------- */
+      function sha256Hex(str) {
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+        });
+      }
+      function deriveKey(password, salt) {
+        return crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"])
+          .then(function (base) {
+            return crypto.subtle.deriveKey(
+              { name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" },
+              base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+          });
+      }
+      function b64encode(bytes) {
+        var s = "";
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s);
+      }
+      function b64decode(str) {
+        var s = atob(str), a = new Uint8Array(s.length);
+        for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+        return a;
+      }
+      function newId() {
+        return (crypto.randomUUID ? crypto.randomUUID() : "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+      }
+      function encryptNotes() {
+        // Salt HARUS yang dipakai menurunkan encKey (disimpan di blob),
+        // karena dekripsi menurunkan kunci lagi dari salt di blob.
+        // IV baru tiap enkripsi — itu yang menjaga AES-GCM tetap aman.
+        if (!keySalt) keySalt = crypto.getRandomValues(new Uint8Array(16));
+        var salt = keySalt;
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        var data = new TextEncoder().encode(JSON.stringify(notes));
+        return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, encKey, data).then(function (ct) {
+          var ctBytes = new Uint8Array(ct);
+          var blob = new Uint8Array(16 + 12 + ctBytes.length);
+          blob.set(salt, 0); blob.set(iv, 16); blob.set(ctBytes, 28);
+          return b64encode(blob);
+        });
+      }
+      function decryptNotes(b64, password) {
+        var blob = b64decode(b64);
+        var salt = blob.slice(0, 16), iv = blob.slice(16, 28), ct = blob.slice(28);
+        return deriveKey(password, salt).then(function (key) {
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+        }).then(function (plain) {
+          return { notes: JSON.parse(new TextDecoder().decode(plain)), key: key, salt: salt };
+        });
+      }
+
+      /* ---------- API ---------- */
+      function api(path, method, body) {
+        var headers = { "Content-Type": "application/json" };
+        if (authHash) headers["Authorization"] = "Bearer " + authHash;
+        return fetch(WORKER + path, {
+          method: method,
+          headers: headers,
+          body: body ? JSON.stringify(body) : undefined,
+        });
+      }
+      function setStatus(text, cls) {
+        var el = $("sync-status");
+        el.textContent = text;
+        el.className = "status" + (cls ? " " + cls : "");
+      }
+
+      /* ---------- simpan ---------- */
+      function scheduleSave() {
+        setStatus("Menyimpan…", "");
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNow, 1000);
+      }
+      function saveNow() {
+        if (saving || !encKey) return;
+        saving = true;
+        encryptNotes().then(function (cipher) {
+          return api("/api/notes", "PUT", { cipher: cipher });
+        }).then(function (r) {
+          saving = false;
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          setStatus("Tersimpan", "ok");
+        }).catch(function () {
+          saving = false;
+          setStatus("Gagal tersimpan", "bad");
+        });
+      }
+
+      /* ---------- daftar + editor ---------- */
+      function fmtDate(ts) {
+        try {
+          return new Date(ts).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        } catch (e) { return ""; }
+      }
+      function renderList() {
+        var q = $("search").value.trim().toLowerCase();
+        var list = $("list");
+        list.innerHTML = "";
+        var shown = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+        if (q) shown = shown.filter(function (n) {
+          return (n.title + " " + n.body).toLowerCase().indexOf(q) !== -1;
+        });
+        if (!shown.length) {
+          var em = document.createElement("div");
+          em.className = "empty";
+          em.textContent = notes.length ? "Tidak ada yang cocok." : "Belum ada catatan.";
+          list.appendChild(em);
+          return;
+        }
+        shown.forEach(function (n) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "note-item" + (n.id === currentId ? " active" : "");
+          var t = document.createElement("div");
+          t.className = "t";
+          t.textContent = n.title || "Tanpa judul";
+          var d = document.createElement("div");
+          d.className = "d";
+          d.textContent = fmtDate(n.updatedAt);
+          b.appendChild(t); b.appendChild(d);
+          b.addEventListener("click", function () { selectNote(n.id); });
+          list.appendChild(b);
+        });
+      }
+      function selectNote(id) {
+        currentId = id;
+        var n = notes.find(function (x) { return x.id === id; });
+        $("ed-title").value = n ? n.title : "";
+        $("ed-body").value = n ? n.body : "";
+        $("ed-title").disabled = !n;
+        $("ed-body").disabled = !n;
+        $("btn-delete").disabled = !n;
+        renderList();
+      }
+      function currentNote() {
+        return notes.find(function (x) { return x.id === currentId; }) || null;
+      }
+      function onEdit() {
+        var n = currentNote();
+        if (!n) return;
+        n.title = $("ed-title").value;
+        n.body = $("ed-body").value;
+        n.updatedAt = Date.now();
+        renderList();
+        scheduleSave();
+      }
+      function newNote() {
+        var n = { id: newId(), title: "", body: "", updatedAt: Date.now() };
+        notes.unshift(n);
+        selectNote(n.id);
+        $("ed-title").focus();
+        scheduleSave();
+      }
+      function deleteNote() {
+        var n = currentNote();
+        if (!n || !confirm("Hapus catatan ini?")) return;
+        notes = notes.filter(function (x) { return x.id !== n.id; });
+        currentId = null;
+        selectNote(notes.length ? notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; })[0].id : null);
+        scheduleSave();
+      }
+      function lock() {
+        authHash = null; encKey = null; keySalt = null; notes = []; currentId = null;
+        if (saveTimer) clearTimeout(saveTimer);
+        $("app").style.display = "none";
+        $("btn-lock").style.display = "none";
+        setStatus("", "");
+        $("pw1").value = ""; $("pw2").value = "";
+        showUnlock();
+      }
+      function enterApp() {
+        $("lock-screen").style.display = "none";
+        $("app").style.display = "block";
+        $("btn-lock").style.display = "";
+        setStatus("Tersimpan", "ok");
+        renderList();
+        selectNote(notes.length ? notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; })[0].id : null);
+      }
+
+      /* ---------- layar kunci ---------- */
+      var mode = "unlock"; // "unlock" | "setup"
+      function showSetup() {
+        mode = "setup";
+        $("lock-title").textContent = "Buat Master Password";
+        $("lock-desc").textContent = "Ini pertama kalinya. Buat password yang kuat, minimal 8 karakter.";
+        $("pw1-label").textContent = "Master password baru";
+        $("pw2-wrap").style.display = "";
+        $("pw2").required = true;
+        $("lock-submit").textContent = "Buat & Buka";
+        $("lock-screen").style.display = "";
+      }
+      function showUnlock() {
+        mode = "unlock";
+        $("lock-title").textContent = "Buka Notepad";
+        $("lock-desc").textContent = "Masukkan master password untuk membuka catatan terenkripsi.";
+        $("pw1-label").textContent = "Master password";
+        $("pw2-wrap").style.display = "none";
+        $("pw2").required = false;
+        $("lock-submit").textContent = "Buka";
+        $("lock-screen").style.display = "";
+      }
+      function lockError(msg) { $("lock-err").textContent = msg; }
+
+      $("lock-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var pw = $("pw1").value;
+        lockError("");
+        $("lock-submit").disabled = true;
+        $("lock-submit").textContent = "Memproses…";
+        var done = function () {
+          $("lock-submit").disabled = false;
+          $("lock-submit").textContent = mode === "setup" ? "Buat & Buka" : "Buka";
+        };
+        if (pw.length < 8) { lockError("Password minimal 8 karakter."); done(); return; }
+        if (mode === "setup") {
+          if (pw !== $("pw2").value) { lockError("Password tidak sama."); done(); return; }
+          sha256Hex(pw).then(function (hash) {
+            authHash = hash;
+            return api("/api/setup", "POST", { hash: hash }).then(function (r) {
+              if (r.status === 409) throw new Error("already");
+              if (!r.ok) throw new Error("setup");
+              var salt = crypto.getRandomValues(new Uint8Array(16));
+              return deriveKey(pw, salt).then(function (key) {
+                encKey = key; keySalt = salt;
+                notes = [];
+                return encryptNotes();
+              }).then(function (cipher) {
+                return api("/api/notes", "PUT", { cipher: cipher });
+              }).then(function (r2) {
+                if (!r2.ok) throw new Error("init");
+              });
+            });
+          }).then(function () { done(); enterApp(); }).catch(function (e) {
+            done();
+            if (e && e.message === "already") {
+              lockError("Vault ini sudah dibuat. Silakan buka dengan password itu.");
+              showUnlock();
+            } else {
+              lockError("Gagal membuat vault, coba lagi.");
+              authHash = null; encKey = null;
+            }
+          });
+        } else {
+          sha256Hex(pw).then(function (hash) {
+            authHash = hash;
+            return api("/api/notes", "GET").then(function (r) {
+              if (r.status === 401) throw new Error("wrong");
+              if (!r.ok) throw new Error("net");
+              return r.json();
+            }).then(function (data) {
+              if (!data.cipher) { notes = []; encKey = null; keySalt = crypto.getRandomValues(new Uint8Array(16)); return deriveKey(pw, keySalt).then(function (k) { encKey = k; }); }
+              return decryptNotes(data.cipher, pw).then(function (out) {
+                notes = Array.isArray(out.notes) ? out.notes : [];
+                encKey = out.key; keySalt = out.salt;
+              });
+            });
+          }).then(function () { done(); enterApp(); }).catch(function (e) {
+            done();
+            authHash = null; encKey = null;
+            lockError(e && e.message === "wrong" ? "Password salah, coba lagi." : "Gagal membuka, coba lagi.");
+          });
+        }
+      });
+
+      /* ---------- wiring ---------- */
+      $("btn-lock").addEventListener("click", lock);
+      $("btn-new").addEventListener("click", newNote);
+      $("btn-delete").addEventListener("click", deleteNote);
+      $("search").addEventListener("input", renderList);
+      $("ed-title").addEventListener("input", onEdit);
+      $("ed-body").addEventListener("input", onEdit);
+
+      /* ---------- mulai ---------- */
+      $("lock-submit").disabled = true;
+      $("lock-submit").textContent = "Memeriksa…";
+      api("/api/status", "GET").then(function (r) { return r.json(); }).then(function (data) {
+        $("lock-submit").disabled = false;
+        if (data.setup) showUnlock(); else showSetup();
+      }).catch(function () {
+        $("lock-submit").disabled = false;
+        showUnlock();
+        lockError("Tidak bisa terhubung ke server. Periksa koneksi, lalu coba lagi.");
+      });
+
+      // Jaring partikel (plexus) — latar #050816
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var cv = document.getElementById("bg-net");
+        var ctx = cv.getContext("2d");
+        var W, H, pts = [];
+        var LINK = 130, COUNT = 70;
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          cv.width = W * dpr; cv.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function init() {
+          pts = [];
+          for (var i = 0; i < COUNT; i++) {
+            pts.push({
+              x: Math.random() * W, y: Math.random() * H,
+              vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+              r: 1 + Math.random() * 1.6
+            });
+          }
+        }
+        function step() {
+          ctx.clearRect(0, 0, W, H);
+          for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            for (var j = i + 1; j < pts.length; j++) {
+              var q = pts[j], dx = p.x - q.x, dy = p.y - q.y;
+              var d = Math.sqrt(dx * dx + dy * dy);
+              if (d < LINK) {
+                var a = (1 - d / LINK) * .35;
+                ctx.strokeStyle = "rgba(120,160,220," + a.toFixed(3) + ")";
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+              }
+            }
+            ctx.fillStyle = "rgba(90,140,220,.8)";
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+          requestAnimationFrame(step);
+        }
+        resize(); init(); step();
+        window.addEventListener("resize", function () { resize(); init(); });
+      })();
+    </script>
+  </body>
+</html>
