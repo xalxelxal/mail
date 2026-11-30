@@ -98,6 +98,7 @@
       .note-item.active{background:#202839;box-shadow:inset 3px 0 0 var(--teal)}
       .note-item .t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .note-item .d{font-size:12px;color:var(--muted);margin-top:2px}
+      .hl{background:#F2B45A;color:#050816;border-radius:3px;padding:0 2px;font-weight:700}
       .empty{padding:18px 14px;color:var(--muted);font-size:14px;text-align:center}
       .editor{
         background:var(--surface);border:1px solid var(--border);border-radius:14px;
@@ -275,6 +276,20 @@
           return new Date(ts).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
         } catch (e) { return ""; }
       }
+      function appendHighlighted(el, text, q) {
+        if (!q) { el.textContent = text; return; }
+        var lower = text.toLowerCase();
+        var start = 0, idx;
+        while ((idx = lower.indexOf(q, start)) !== -1) {
+          if (idx > start) el.appendChild(document.createTextNode(text.slice(start, idx)));
+          var hl = document.createElement("span");
+          hl.className = "hl";
+          hl.textContent = text.slice(idx, idx + q.length);
+          el.appendChild(hl);
+          start = idx + q.length;
+        }
+        if (start < text.length) el.appendChild(document.createTextNode(text.slice(start)));
+      }
       function renderList() {
         var q = $("search").value.trim().toLowerCase();
         var list = $("list");
@@ -296,7 +311,7 @@
           b.className = "note-item" + (n.id === currentId ? " active" : "");
           var t = document.createElement("div");
           t.className = "t";
-          t.textContent = n.title || "Tanpa judul";
+          appendHighlighted(t, n.title || "Tanpa judul", q);
           var d = document.createElement("div");
           d.className = "d";
           d.textContent = fmtDate(n.updatedAt);
@@ -316,7 +331,7 @@
               }
               var s = document.createElement("div");
               s.className = "d";
-              s.textContent = t;
+              appendHighlighted(s, t, q);
               b.appendChild(s);
             });
             if (lines.length > maxLines) {
