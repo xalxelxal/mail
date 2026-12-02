@@ -73,7 +73,7 @@
           <input id="address" value="104.17.3.81" spellcheck="false" />
         </div>
         <div>
-          <label for="path">Path baru</label>
+          <label for="path">Path baru (kosong = path asli)</label>
           <input id="path" value="/ID" spellcheck="false" />
         </div>
       </div>
@@ -105,9 +105,10 @@
         var u = new URL(raw);
         if (u.protocol !== 'vless:') throw new Error('bukan vless');
         var address = elAddress.value.trim() || '104.17.3.81';
-        var path = elPath.value.trim() || '/ID';
+        var path = elPath.value.trim();
         u.hostname = address;
-        u.searchParams.set('path', path);
+        // Path baru kosong = biarkan path asli dari link (config bawaan)
+        if (path) u.searchParams.set('path', path);
         // Nama: ID deploy ditaruh DI DEPAN — aplikasi cuma menampilkan bagian sebelum " - ",
         // jadi suffix di belakang tidak pernah kelihatan. Fallback kode acak.
         var frag = '';
@@ -157,7 +158,7 @@
         elOut.value = out.join('\n\n');
         document.getElementById('reroll').style.display = anyRandom ? 'block' : 'none';
         var address = elAddress.value.trim() || '104.17.3.81';
-        var path = elPath.value.trim() || '/ID';
+        var path = elPath.value.trim() || 'asli (dari link)';
         var note = ok + ' link berhasil • address → ' + address + ' • path → ' + path + ' • nama pakai ID deploy';
         if (skipped) note += ' • ' + skipped + ' baris dilewati (bukan link vless)';
         elNote.textContent = note;
