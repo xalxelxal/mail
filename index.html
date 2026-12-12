@@ -39,16 +39,16 @@
         line-height:1.5;
       }
       #bg-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-      .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:40px 20px 48px}
+      .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 16px 40px}
       @media(min-width:720px){ .wrap{padding:64px 24px} }
 
-      h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 24px;text-align:center}
+      h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 24px;text-align:center}
 
-      .list{display:flex;flex-direction:column;gap:10px}
+      .list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .card{
-        display:flex;gap:14px;align-items:center;
+        display:flex;gap:10px;align-items:center;
         background:var(--surface);border:1px solid var(--border);border-radius:14px;
-        padding:16px 18px;text-decoration:none;color:inherit;
+        padding:12px 12px;text-decoration:none;color:inherit;
         transition:border-color .15s ease;
         min-height:44px;
       }
@@ -57,10 +57,10 @@
       .card:active{opacity:.85}
 
       .icon{
-        flex:0 0 auto;width:42px;height:42px;border-radius:10px;
+        flex:0 0 auto;width:34px;height:34px;border-radius:9px;
         display:grid;place-items:center;
       }
-      .icon svg{width:21px;height:21px}
+      .icon svg{width:17px;height:17px}
       .icon--teal{background:var(--teal-bg);color:var(--teal)}
       .icon--amber{background:var(--amber-bg);color:var(--amber)}
       .icon--slate{background:var(--slate-bg);color:var(--slate)}
@@ -71,14 +71,14 @@
       .body{flex:1;min-width:0}
       .domain{
         font-family:"JetBrains Mono", ui-monospace, monospace;
-        font-size:16px;font-weight:600;color:var(--text);
+        font-size:13px;font-weight:600;color:var(--text);
         word-break:break-all;
       }
       .desc{
-        font-size:13px;color:var(--muted);
+        font-size:11px;color:var(--muted);
         margin-top:2px;
       }
-      .arrow{flex:0 0 auto;width:18px;height:18px;color:var(--muted)}
+      .arrow{display:none}
 
       /* Grup lipat (akordeon) */
       .group + .group{margin-top:26px}
@@ -113,258 +113,14 @@
       .sub-body > .list{overflow:hidden;min-height:0}
       .subgroup.closed .sub-body{grid-template-rows:0fr}
       .subgroup.closed .chev{transform:rotate(-90deg)}
-      .sub-list{padding:10px 0 0 28px}
-    </style>
-  </head>
-  <body>
-    <canvas id="bg-net" aria-hidden="true"></canvas>
-    <main class="wrap">
-      <h1>XALXELXAL</h1>
-
-      <section class="group" data-group>
-        <button class="group-head" type="button" aria-expanded="true" aria-controls="g-email">
-          <span class="group-title">Inbox Email</span>
-          <span class="badge">3</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="group-body" id="g-email">
-          <nav class="list" aria-label="Inbox Email">
-            <a class="card" href="https://mail2telegram.xalxelxal.workers.dev" target="_blank" rel="noopener">
-              <div class="icon icon--teal" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">@xelxal.cloud</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="https://xelmail.xalxelxal.workers.dev" target="_blank" rel="noopener">
-              <div class="icon icon--amber" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">@xelxal.com</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="https://xelmail2.xalxelxal.workers.dev" target="_blank" rel="noopener">
-              <div class="icon icon--slate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">@xalxelxal.com</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </nav>
-        </div>
-      </section>
-
-      <section class="group closed" data-group>
-        <button class="group-head" type="button" aria-expanded="false" aria-controls="g-layanan">
-          <span class="group-title">Layanan</span>
-          <span class="badge">6</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="group-body" id="g-layanan">
-          <nav class="list" aria-label="Layanan">
-
-            <a class="card" href="https://mysf-engsel.xalxelxal.workers.dev/" target="_blank" rel="noopener">
-              <div class="icon icon--rose" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">Engsel Smartfren</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="https://engsel-web.wokku.app/" target="_blank" rel="noopener">
-              <div class="icon icon--violet" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">XL</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <div class="subgroup closed" data-subgroup>
-              <button class="card sub-head" type="button" aria-expanded="false">
-                <div class="icon icon--rose" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/></svg>
-                </div>
-                <div class="body">
-                  <div class="domain">AI</div>
-                </div>
-                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="sub-body">
-                <nav class="list sub-list" aria-label="AI">
-                  <a class="card" href="https://a2e-login.xalxelxal.workers.dev" target="_blank" rel="noopener">
-                    <div class="icon icon--rose" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
-                    </div>
-                    <div class="body">
-                      <div class="domain">A2E</div>
-                    </div>
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </a>
-
-                  <a class="card" href="https://eroq-claim.xalxelxal.workers.dev" target="_blank" rel="noopener">
-                    <div class="icon icon--violet" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
-                    </div>
-                    <div class="body">
-                      <div class="domain">EroQ</div>
-                    </div>
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </a>
-
-                  <a class="card" href="https://fixart-auto.xalxelxal.workers.dev" target="_blank" rel="noopener">
-                    <div class="icon icon--amber" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
-                    </div>
-                    <div class="body">
-                      <div class="domain">FixArt</div>
-                    </div>
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </a>
-
-                  <a class="card" href="https://mori-claim.xalxelxal.workers.dev" target="_blank" rel="noopener">
-                    <div class="icon icon--teal" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
-                    </div>
-                    <div class="body">
-                      <div class="domain">MoriFrame</div>
-                    </div>
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </a>
-                </nav>
-              </div>
-            </div>
-
-
-            <a class="card" href="./kuota.html">
-              <div class="icon icon--teal" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">Kuota XL</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="https://cf-manager-5ae.pages.dev" target="_blank" rel="noopener">
-              <div class="icon icon--blue" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">CF Manager</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="./notepad.html">
-              <div class="icon icon--amber" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">Notepad</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="./vless.html">
-              <div class="icon icon--teal" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">VLESS Converter</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </nav>
-        </div>
-      </section>
-
-      <section class="group" data-group>
-        <button class="group-head" type="button" aria-expanded="true" aria-controls="g-dor">
-          <span class="group-title">DOR</span>
-          <span class="badge">3</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="group-body" id="g-dor">
-          <nav class="list" aria-label="DOR">
-            <a class="card" href="mysf://mysf.id/buy:addon:UNLSSH28D">
-              <div class="icon icon--rose" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">Smartfren</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-
-            <a class="card" href="https://mysf-engsel.xalxelxal.workers.dev/" target="_blank" rel="noopener">
-              <div class="icon icon--rose" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">Engsel Smartfren</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="card" href="https://engsel-web.wokku.app/" target="_blank" rel="noopener">
-              <div class="icon icon--violet" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">XL</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </nav>
-        </div>
-      </section>
-
-      <section class="group" data-group>
-        <button class="group-head" type="button" aria-expanded="true" aria-controls="g-film">
-          <span class="group-title">Film</span>
-          <span class="badge">2</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="group-body" id="g-film">
-          <nav class="list" aria-label="Film">
-            <a class="card" href="./MovieBox_Premium.apk" download>
-              <div class="icon icon--slate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">MovieBox</div>
-                <div class="desc">Premium v4.0.04 (Fixed) · 67 MB<br>diperbarui 10 Des 2026</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
-            </a>
-            <a class="card" href="./YouTube_Premium.apk" download>
-              <div class="icon icon--rose" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-              <div class="body">
-                <div class="domain">YouTube Premium</div>
-                <div class="desc">Vanced Tube v5.6.80.547 · 18 MB<br>diperbarui 3 Des 2026</div>
-              </div>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
-            </a>
-          </nav>
-        </div>
-      </section>
-    </main>
-    <script>
+      .sub-list{padding:8px 0 0 0}
+      .subgroup{grid-column:1/-1}
+    
+      .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+      .duo .list{grid-template-columns:1fr}
+      .duo .group + .group{margin-top:0}
+      .duo .group-title{font-size:12px}
+    </style></head><body><canvas id="bg-net" aria-hidden="true"></canvas><main class="wrap"><h1>XALXELXAL</h1><div class="duo"><section class="group" data-group><button class="group-head" type="button" aria-expanded="true" aria-controls="g-email"><span class="group-title">Inbox Email</span><span class="badge">3</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="group-body" id="g-email"><nav class="list" aria-label="Inbox Email"><a class="card" href="https://mail2telegram.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></div><div class="body"><div class="domain">@xelxal.cloud</div></div></a><a class="card" href="https://xelmail.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></div><div class="body"><div class="domain">@xelxal.com</div></div></a><a class="card" href="https://xelmail2.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></div><div class="body"><div class="domain">@xalxelxal.com</div></div></a></nav></div></section><section class="group" data-group><button class="group-head" type="button" aria-expanded="true" aria-controls="g-dor"><span class="group-title">DOR</span><span class="badge">3</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="group-body" id="g-dor"><nav class="list" aria-label="DOR"><a class="card" href="mysf://mysf.id/buy:addon:UNLSSH28D"><div class="icon icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body"><div class="domain">Smartfren</div></div></a><a class="card" href="https://mysf-engsel.xalxelxal.workers.dev/" target="_blank" rel="noopener"><div class="icon icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body"><div class="domain">Engsel Smartfren</div></div></a><a class="card" href="https://engsel-web.wokku.app/" target="_blank" rel="noopener"><div class="icon icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body"><div class="domain">XL</div></div></a></nav></div></section></div><section class="group" data-group><button class="group-head" type="button" aria-expanded="true" aria-controls="g-film"><span class="group-title">Film</span><span class="badge">2</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="group-body" id="g-film"><nav class="list" aria-label="Film"><a class="card" href="./MovieBox_Premium.apk" download><div class="icon icon--slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div><div class="body"><div class="domain">MovieBox</div><div class="desc">Premium v4.0.04 (Fixed) · 67 MB<br>diperbarui 10 Des 2026</div></div></a><a class="card" href="./YouTube_Premium.apk" download><div class="icon icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></div><div class="body"><div class="domain">YouTube Premium</div><div class="desc">Vanced Tube v5.6.80.547 · 18 MB<br>diperbarui 3 Des 2026</div></div></a></nav></div></section><div class="duo" style="margin-top:26px"><section class="group closed" data-group><button class="group-head" type="button" aria-expanded="false" aria-controls="g-ai"><span class="group-title">AI</span><span class="badge">4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="group-body" id="g-ai"><nav class="list" aria-label="AI"><a class="card" href="https://a2e-login.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></div><div class="body"><div class="domain">A2E</div></div></a><a class="card" href="https://eroq-claim.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></div><div class="body"><div class="domain">EroQ</div></div></a><a class="card" href="https://fixart-auto.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></div><div class="body"><div class="domain">FixArt</div></div></a><a class="card" href="https://mori-claim.xalxelxal.workers.dev" target="_blank" rel="noopener"><div class="icon icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></div><div class="body"><div class="domain">MoriFrame</div></div></a></nav></div></section><section class="group closed" data-group><button class="group-head" type="button" aria-expanded="false" aria-controls="g-layanan"><span class="group-title">Layanan</span><span class="badge">6</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="group-body" id="g-layanan"><nav class="list" aria-label="Layanan"><a class="card" href="https://mysf-engsel.xalxelxal.workers.dev/" target="_blank" rel="noopener"><div class="icon icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body"><div class="domain">Engsel Smartfren</div></div></a><a class="card" href="https://engsel-web.wokku.app/" target="_blank" rel="noopener"><div class="icon icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div class="body"><div class="domain">XL</div></div></a><a class="card" href="./kuota.html"><div class="icon icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="body"><div class="domain">Kuota XL</div></div></a><a class="card" href="https://cf-manager-5ae.pages.dev" target="_blank" rel="noopener"><div class="icon icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><div class="body"><div class="domain">CF Manager</div></div></a><a class="card" href="./notepad.html"><div class="icon icon--amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg></div><div class="body"><div class="domain">Notepad</div></div></a><a class="card" href="./vless.html"><div class="icon icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div class="body"><div class="domain">VLESS Converter</div></div></a></nav></div></section></div></main><script>
       document.querySelectorAll('[data-group]').forEach(function (g) {
         var btn = g.querySelector('.group-head');
         btn.addEventListener('click', function () {
