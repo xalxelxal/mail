@@ -1,0 +1,12 @@
+{
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko9.apk",
+  "apkSize": 93809297,
+  "apkSha256": "f1cd81492e75a9989e6d28d92636f7546ada21d2c5c51622f46ce6c03cbb4cd1",
+  "patchFromVersionCode": 8,
+  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko8to9.patch.gz",
+  "patchSize": 30760,
+  "patchSha256": "9a8251781b85d4f43c4a68a9035fb2d5957ad1d385f7958163ba4d1464515926",
+  "signature": "MEYCIQDeusSF9gfg0i+gPi5+bAVSgO8mme8FHBBEQpTg9ORdlgIhALMTKlyLYIFGNTNx57lI8KrTqEWDd8Pk0OHA1ic+ZOSl"
+}
