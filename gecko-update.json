@@ -1,27 +1,27 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko12.apk",
+  "versionCode": 13,
+  "versionName": "2.2",
+  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko13.apk",
   "apkSize": 93817489,
-  "apkSha256": "9eb184fe9eb5dce1f794d99a8673d31fd7cff09d70f57f6694ad907e0aa37a9f",
-  "patchFromVersionCode": 11,
-  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko11to12.patch.gz",
-  "patchSize": 52323,
-  "patchSha256": "a24e4a2d8f7dd432f87a1777f6126f888615e661f75110167251ca1d7891f0bf",
-  "signature": "MEUCIQCQ4aOUY3sow+aAxg5pcacNEJfUsKtuGMJ55kaho2UPDgIgavcKB/E+AuNNw+fvN4zHKOpndX3HIUHvrQFtydk1yuE=",
+  "apkSha256": "bc94e4526c117295fc30abc93031b6f93bbe17054cfd5104975f794a3e8a1df7",
+  "patchFromVersionCode": 12,
+  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko12to13.patch.gz",
+  "patchSize": 44953,
+  "patchSha256": "e69c394b17b3fee1e323c2938504afe804be191bde5273a7d70a48ddf2e5a0d4",
+  "signature": "MEUCIDpk1QZ9Yel0AY2VV0rFHHaLSmDuQgtF9RgUIZ/zv+tEAiEA6KhNtCwhzHCpcxVoXQbwt40rPNPPDC7U3RVoM3EHYbA=",
   "patches": [
     {
-      "fromVersionCode": 11,
-      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko11to12.patch.gz",
-      "patchSize": 52323,
-      "patchSha256": "a24e4a2d8f7dd432f87a1777f6126f888615e661f75110167251ca1d7891f0bf"
+      "fromVersionCode": 12,
+      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko12to13.patch.gz",
+      "patchSize": 44953,
+      "patchSha256": "e69c394b17b3fee1e323c2938504afe804be191bde5273a7d70a48ddf2e5a0d4"
     },
     {
-      "fromVersionCode": 10,
-      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko10to12.patch.gz",
-      "patchSize": 61096,
-      "patchSha256": "6fdfc143f11be9acd86e60ffb97f5331950883c71e9f9e4ec087c72053cb93a9"
+      "fromVersionCode": 11,
+      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko11to13.patch.gz",
+      "patchSize": 52772,
+      "patchSha256": "ca4eb9e3b41d8273ac3636aa46341e675f29e3ebb67d9dfda11962195a00b0a4"
     }
   ],
-  "patchesSignature": "MEUCIQC1+OQ/Rl8c9h4yMkia2XhDX4xfOu3WPz8c2U4nAR6ydwIgPhgiUjzbNHur0eNxJf7IBReK5Z/inknjvnfYsCgLI2E="
+  "patchesSignature": "MEQCIA2AistljhlMdozFu0wqi2XHrwj7Q1dm3zPrqNmny+bEAiA1tGeMp9zPPc5v/gIAINNtrXd6fG3yrCbQn4iO0D3Hhg=="
 }
