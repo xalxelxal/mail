@@ -1,12 +1,12 @@
 {
-  "versionCode": 30,
-  "versionName": "38",
-  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko30.apk",
-  "apkSize": 94142743,
-  "apkSha256": "447be621af3c594770f49d93699b530086ea45c8280cb7624be119bc8c2cab57",
-  "patchFromVersionCode": 29,
-  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko29to30.patch.gz",
-  "patchSize": 2410455,
-  "patchSha256": "b7767dda62629dad380bc167386249c625a941bf4c2a8302ef38579fd8e45f0e",
-  "signature": "MEUCIATkfQDrtKE2IOnz9NcxmF8B5fxNuMZ/mm+tQj4E0JyjAiEA57wTOf8RdhHqzefDTw91XGHCEViqxpk7ZRTkwUvqAoA="
+  "versionCode": 31,
+  "versionName": "39",
+  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko31.apk",
+  "apkSize": 94146839,
+  "apkSha256": "9776ae1a8a370b7a3f8deb17c69612298cd359ed623c74cd4a7df915191a4293",
+  "patchFromVersionCode": 30,
+  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko30to31.patch.gz",
+  "patchSize": 2555964,
+  "patchSha256": "f06694487bbe3ee1d2cb96287deb4471ba9286cea6f53040346c317209336d8c",
+  "signature": "MEQCIEoaoYfsKkGGfZF8eQwCOPyd0ygwjy+F7rMV08z82kXuAiBrc0W1jJzT1Q3S3U8poRWHNWZnVGO9JjY5Vfw8SXfCAg=="
 }
