@@ -1,12 +1,12 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
-  "apkUrl": "https://a.xalxelxal.com/XELGunCamera10.apk",
-  "apkSize": 20692884,
-  "apkSha256": "c2cc3cc94ec427c044b5160a2009122caf5e42e5b842916a839f92862b2b6727",
-  "patchFromVersionCode": -1,
-  "patchUrl": "",
-  "patchSize": 0,
-  "patchSha256": "",
-  "signature": "MEYCIQCdPb1PHj33AVi5j37mFzmcnBnR5XFExUHCp1FX2JKhTAIhAJew3JAhjahD8npxAciw2/9eqy3DlXQCveFyudXqhP+o"
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://a.xalxelxal.com/XELGunCamera11.apk",
+  "apkSize": 21814696,
+  "apkSha256": "e0840467e7477ca0d944fa5c492405cf9fc154c0e165d5ff222e177a3e7ad4ac",
+  "patchFromVersionCode": 1,
+  "patchUrl": "https://a.xalxelxal.com/gun-patch-1-2.gz",
+  "patchSize": 1152004,
+  "patchSha256": "24c2b4b02322edf1d27c0efdaf07f23ad826a5442bcd36264a29554be96f4d9c",
+  "signature": "MEQCIDc2/yEVYJSORjSSBcP9M5KE79iXqsLK5a7nilYSr8WzAiB52GVjJGGu3GlZTaa8wD6w1Nr7euPCZwSOQ+bQWFEFfw=="
 }
