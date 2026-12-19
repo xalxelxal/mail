@@ -1,12 +1,12 @@
 {
-  "versionCode": 7,
-  "versionName": "3.1",
-  "apkUrl": "https://a.xalxelxal.com/XELGunCamera31.apk",
-  "apkSize": 26271782,
-  "apkSha256": "9abe8d3339cb57f2a5dd04e294bcda39c11535934d460f5c0c96b236b7c0ebf4",
+  "versionCode": 8,
+  "versionName": "3.2",
+  "apkUrl": "https://a.xalxelxal.com/XELGunCamera32.apk",
+  "apkSize": 26408890,
+  "apkSha256": "41ec0e230b0ce29179768c6f6d61d2953a8452f2e75a830c648ef887326c78a4",
   "patchFromVersionCode": -1,
   "patchUrl": "",
   "patchSize": 0,
   "patchSha256": "",
-  "signature": "MEUCIEHJbovTRVJwgTmv2KBSO5Zz+54EF37kwLqo7fvuScPzAiEAynEjjclWeuu8F/hjVtvXcmtfBhoYNgP5wJ4F/h5cKtw="
+  "signature": "MEUCIEC8T7TIxdYAbY4s0jDAgzmbThUDn7ssvH1BGY6uGkcHAiEA5V2OIdD59rrrsKHpq4uBYETTjxKdDrODDMrd/FlI7ys="
 }
