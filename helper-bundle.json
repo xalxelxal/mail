@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "bundleUrl": "https://a.xalxelxal.com/helper-bundle-v3.js",
-  "sha256": "34952a9c4cf29d4ebd6febc1f8601252de13261c51f54b2a07cdcb40f20687c2",
+  "version": 4,
+  "bundleUrl": "https://a.xalxelxal.com/helper-bundle-v4.js",
+  "sha256": "bbb971bc470160f212d65cd14e8a179b5548714f3fe816e5a3798fbef6cb0cda",
   "minBridgeVersion": 1,
-  "signature": "MEQCIDKYAwYj1z7+powGxMFAsfv9S8wrkM6AuCv1WBRf2Q3yAiA5IDoCgMAd8Dth/zRp1NrqbdWL2SwQ6fatUa8Lix+fkg=="
+  "signature": "MEUCIQDSYHVSqwly56aHPya3+0PKmk0jlOe0pSG4PDa+5kEiNAIgenh1A5duteZDGGovs0w/eKQ/eWTXoP5EV3wGn8VUzok="
 }
