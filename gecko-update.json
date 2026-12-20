@@ -1,12 +1,27 @@
 {
-  "versionCode": 45,
-  "versionName": "53",
-  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko45.apk",
-  "apkSize": 94208369,
-  "apkSha256": "8ef6980b3d82135f22ea88dbf77adbaa7f946ab914a1232663674ab025a7489f",
-  "patchFromVersionCode": 44,
-  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko44to45.patch.gz",
-  "patchSize": 2381793,
-  "patchSha256": "8350252083c9f4c7542cd1fd4985b1cb25e1c6ff05bb201ffd7cdb9797786fbf",
-  "signature": "MEQCIGNLWW58kB+GkOIU6/ueA0ij4Mt89U4ep5+SwCteNsqGAiA6+i3MtRXfJ0Q+2odI+s5rclWwpvI1SOHoM7J6uG0rCQ=="
+  "versionCode": 47,
+  "versionName": "55",
+  "apkUrl": "https://a.xalxelxal.com/MuseVerseGecko47.apk",
+  "apkSize": 94220657,
+  "apkSha256": "e2f1b7abd16fcddf6e495f0aa1ae55695906f189a240bdb5766f05d76b51e1a6",
+  "patchFromVersionCode": 45,
+  "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko45to47.patch.gz",
+  "patchSize": 2561290,
+  "patchSha256": "2ab794120a0df964e4634a27023056442d23630254afd176df9c0fe776b73475",
+  "signature": "MEUCIQC58b9JmeaVypUPA5ChR3aD/dQJBUF+ZkbIYWrGuH+KGAIgQmw7RE1anl6rWS07+2HzmaFCKgoy1yBwOSOki04Mc9s=",
+  "patches": [
+    {
+      "fromVersionCode": 45,
+      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko45to47.patch.gz",
+      "patchSize": 2561290,
+      "patchSha256": "2ab794120a0df964e4634a27023056442d23630254afd176df9c0fe776b73475"
+    },
+    {
+      "fromVersionCode": 46,
+      "patchUrl": "https://a.xalxelxal.com/MuseVerseGecko46to47.patch.gz",
+      "patchSize": 2556479,
+      "patchSha256": "127690104a9d4bfb872206e738e3e504553470a21589bbda96d2511206dbccd3"
+    }
+  ],
+  "patchesSignature": "MEUCIQDmYFHjPVLYGATwZCjE5+bxuEFLYY5BYktnQUkmrtodPgIgM8uqMcoCJ2WecYHPQEJtEzKpux1p3lOCdcS4KreWsDE="
 }
