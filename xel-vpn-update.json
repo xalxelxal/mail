@@ -1,12 +1,12 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "baseVersionCode": 5,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN15.patch",
-  "patchSize": 33786,
-  "patchSha256": "732a524a252d1558d68dc5ad2b5ce21a32effc53d9e5ceecaa1d584b0aa69fc9",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN15.apk",
-  "fullSize": 5915002,
-  "fullSha256": "ed18527f17f1b49afd85d6ed06feecae18706a7f6bc403eb4084c9f13fb36352",
-  "catatan": "Konek Otomatis ke ping paling bagus + tile Quick Settings XEL VPN"
+  "versionCode": 7,
+  "versionName": "1.6",
+  "baseVersionCode": 6,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN16.patch",
+  "patchSize": 38158,
+  "patchSha256": "70ec3b9185bb8f5cfdaeb68a8c9382339607db1b67ed47eaccbb92ee7cedf4ff",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN16.apk",
+  "fullSize": 5924170,
+  "fullSha256": "aa8fb37b4d61132e1de722f6c148b2e58141264907753e8b74b6eddf61e2b132",
+  "catatan": "Akun manual kembali + nama XEL, logo X hitam putih"
 }
