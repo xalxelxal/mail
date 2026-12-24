@@ -1,12 +1,12 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "baseVersionCode": 6,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN16.patch",
-  "patchSize": 32265,
-  "patchSha256": "07237bf1c47e25f196a6af7e8bf0672b9c99a6f0b10d36add11911459a227b66",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN16.apk",
-  "fullSize": 5929122,
-  "fullSha256": "b4310c562c8c7919edfe279efc3c12382837814f0526b0aca43b9b2887f887f4",
-  "catatan": "Akun manual kembali, nama XEL logo X, tombol Share dan Edit di kartu akun"
+  "versionCode": 8,
+  "versionName": "1.7",
+  "baseVersionCode": 7,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN17.patch",
+  "patchSize": 31957,
+  "patchSha256": "cf3149551317a2f00925e3d8957a85d4c03fb7ef5ddcb4e698a26a58a7e107d2",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN17.apk",
+  "fullSize": 5938022,
+  "fullSha256": "310fecef36da8a33dad5cdb05be43c8aa596de36cc2425cb6d0fe65b9ffcd074",
+  "catatan": "Bagikan ke Hotspot tanpa root + perbaikan radio Patch"
 }
