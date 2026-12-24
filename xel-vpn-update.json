@@ -3,10 +3,10 @@
   "versionName": "1.6",
   "baseVersionCode": 6,
   "patchUrl": "https://a.xalxelxal.com/XELVPN16.patch",
-  "patchSize": 38158,
-  "patchSha256": "70ec3b9185bb8f5cfdaeb68a8c9382339607db1b67ed47eaccbb92ee7cedf4ff",
+  "patchSize": 32265,
+  "patchSha256": "07237bf1c47e25f196a6af7e8bf0672b9c99a6f0b10d36add11911459a227b66",
   "fullUrl": "https://a.xalxelxal.com/XELVPN16.apk",
-  "fullSize": 5924170,
-  "fullSha256": "aa8fb37b4d61132e1de722f6c148b2e58141264907753e8b74b6eddf61e2b132",
-  "catatan": "Akun manual kembali + nama XEL, logo X hitam putih"
+  "fullSize": 5929122,
+  "fullSha256": "b4310c562c8c7919edfe279efc3c12382837814f0526b0aca43b9b2887f887f4",
+  "catatan": "Akun manual kembali, nama XEL logo X, tombol Share dan Edit di kartu akun"
 }
