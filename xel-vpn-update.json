@@ -1,12 +1,12 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "baseVersionCode": 4,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN14.patch",
-  "patchSize": 28922,
-  "patchSha256": "72b9a6afa72d1b09d88aeee7d26b15f0fd05ae2840d57d0528c0a497924c2ca8",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN14.apk",
-  "fullSize": 5906314,
-  "fullSha256": "6046ef5f6d0853a340dcca50ed62f95778231fe36bee3dfbc508734d39144cc1",
-  "catatan": "Hanya server Bawaan (ID1-SG4), server lain dihapus"
+  "versionCode": 6,
+  "versionName": "1.5",
+  "baseVersionCode": 5,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN15.patch",
+  "patchSize": 33786,
+  "patchSha256": "732a524a252d1558d68dc5ad2b5ce21a32effc53d9e5ceecaa1d584b0aa69fc9",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN15.apk",
+  "fullSize": 5915002,
+  "fullSha256": "ed18527f17f1b49afd85d6ed06feecae18706a7f6bc403eb4084c9f13fb36352",
+  "catatan": "Konek Otomatis ke ping paling bagus + tile Quick Settings XEL VPN"
 }
