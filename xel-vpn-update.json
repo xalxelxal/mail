@@ -1,12 +1,12 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "baseVersionCode": 8,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN18.patch",
-  "patchSize": 7787,
-  "patchSha256": "25cc664d4533005fade02a6dc1ef24e74c6a3c10e30995baa5c0745011d38ee7",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN18.apk",
-  "fullSize": 5938026,
-  "fullSha256": "d482bdcc3d6aa366c6e2235e2d8eabeca54627577244afdd71b7b700d7a56c48",
-  "catatan": "Bagikan ke Hotspot pindah ke Pengaturan"
+  "versionCode": 10,
+  "versionName": "1.9",
+  "baseVersionCode": 9,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN19.patch",
+  "patchSize": 28460,
+  "patchSha256": "a125d9187ea2c27c0ceb26101d3c010986207c9711f5fe95c642aa47ece2b6de",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN19.apk",
+  "fullSize": 5938858,
+  "fullSha256": "672c066299147f11d194eab138d02f634ee6774473dbda60e8b877423951dc72",
+  "catatan": "Konek Otomatis tidak vonis gagal di jaringan lambat + tekan tahan tile masuk aplikasi"
 }
