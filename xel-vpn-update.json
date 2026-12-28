@@ -1,12 +1,12 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
-  "baseVersionCode": 13,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN23.patch",
-  "patchSize": 43362,
-  "patchSha256": "cd7657a2646ed2104894d4fb634d9b8b441c06897b777680596c77345967fbac",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN23.apk",
-  "fullSize": 6377297,
-  "fullSha256": "8eeba1f2277ece3511c71a2e458e10363a6d65198c0474bb036b9caa7919ea43",
-  "catatan": "Form SSH dan Edit akun panel kaca hitam-putih seperti contoh, aksen tosca dihapus"
+  "versionCode": 15,
+  "versionName": "2.4",
+  "baseVersionCode": 14,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN24.patch",
+  "patchSize": 39320,
+  "patchSha256": "8e2afddcc15b2e1e5cb7ff8fb48a3ad0f8c9e166d285a7857034530eaafe24e2",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN24.apk",
+  "fullSize": 6377745,
+  "fullSha256": "e2063a50239ebf19b695669936db2a656e1f029e77589d7aae072f5fa6d78d89",
+  "catatan": "Optimalisasi biar tidak lag dan anget: MTU 1400, ping tidak otomatis saat buka, tick hemat, sniffing/log mati"
 }
