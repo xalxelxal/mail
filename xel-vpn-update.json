@@ -1,12 +1,12 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
-  "baseVersionCode": 14,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN24.patch",
-  "patchSize": 39320,
-  "patchSha256": "8e2afddcc15b2e1e5cb7ff8fb48a3ad0f8c9e166d285a7857034530eaafe24e2",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN24.apk",
-  "fullSize": 6377745,
-  "fullSha256": "e2063a50239ebf19b695669936db2a656e1f029e77589d7aae072f5fa6d78d89",
-  "catatan": "Optimalisasi biar tidak lag dan anget: MTU 1400, ping tidak otomatis saat buka, tick hemat, sniffing/log mati"
+  "versionCode": 16,
+  "versionName": "2.5",
+  "baseVersionCode": 15,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN25.patch",
+  "patchSize": 41212,
+  "patchSha256": "2e7353c0774224119cb783f1bd6332e614a4795a9862d2928e4daa5ca9d4e7ce",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN25.apk",
+  "fullSize": 6379817,
+  "fullSha256": "c7da5e0155dd74e4e684f177e6f3fa8c4dc2102cb16940f9029775b136a80c11",
+  "catatan": "Cek update lewat tunnel sendiri"
 }
