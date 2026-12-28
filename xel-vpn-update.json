@@ -1,12 +1,12 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "baseVersionCode": 11,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN21.patch",
-  "patchSize": 189294,
-  "patchSha256": "e5c5be2921ee9fa2957c09eda1a4ac5f283ac976dbcd3f2e92442d02459e6d4f",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN21.apk",
-  "fullSize": 6104249,
-  "fullSha256": "49d3fce2ebd7d9f733f6949cb85f0d4261c393acd2ffc80282051054000d6f13",
-  "catatan": "Tampilan baru X hitam putih Aura Api Hitam, panel kaca, tiga keadaan tombol, ganti background manual di Pengaturan"
+  "versionCode": 13,
+  "versionName": "2.2",
+  "baseVersionCode": 12,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN22.patch",
+  "patchSize": 5883810,
+  "patchSha256": "933009665cc1a8aaf08bb28b37cca36d4d9a494e2cdb738773044b659e39dc11",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN22.apk",
+  "fullSize": 6373273,
+  "fullSha256": "1f0c1cbc056604657e81f0206c952c699c4577d280672159f733cddedae0352e",
+  "catatan": "VMess, Trojan, Shadowsocks, SSH manual payload"
 }
