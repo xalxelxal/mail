@@ -1,12 +1,12 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
-  "baseVersionCode": 12,
-  "patchUrl": "https://a.xalxelxal.com/XELVPN22.patch",
-  "patchSize": 5883810,
-  "patchSha256": "933009665cc1a8aaf08bb28b37cca36d4d9a494e2cdb738773044b659e39dc11",
-  "fullUrl": "https://a.xalxelxal.com/XELVPN22.apk",
-  "fullSize": 6373273,
-  "fullSha256": "1f0c1cbc056604657e81f0206c952c699c4577d280672159f733cddedae0352e",
-  "catatan": "VMess, Trojan, Shadowsocks, SSH manual payload"
+  "versionCode": 14,
+  "versionName": "2.3",
+  "baseVersionCode": 13,
+  "patchUrl": "https://a.xalxelxal.com/XELVPN23.patch",
+  "patchSize": 43362,
+  "patchSha256": "cd7657a2646ed2104894d4fb634d9b8b441c06897b777680596c77345967fbac",
+  "fullUrl": "https://a.xalxelxal.com/XELVPN23.apk",
+  "fullSize": 6377297,
+  "fullSha256": "8eeba1f2277ece3511c71a2e458e10363a6d65198c0474bb036b9caa7919ea43",
+  "catatan": "Form SSH dan Edit akun panel kaca hitam-putih seperti contoh, aksen tosca dihapus"
 }
